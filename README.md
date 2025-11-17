@@ -116,3 +116,63 @@ Copy the password → Paste it in browser → Click Continue
 Choose Install Suggested Plugins
 Create Admin User (username + password)
 Click Save & Continue → Save & Finish → Start Using Jenkins
+
+
+-----
+----
+----
+# Setup Prometheus for DevOps
+
+## 🎯 Aim
+To set up Prometheus for monitoring using Kubernetes on Google Cloud.
+
+---
+
+## 🚀 Simple Procedure
+
+### 1️⃣ Create a Kubernetes Cluster
+Create a Kubernetes cluster on **Google Cloud Platform (GKE)**.
+
+---
+
+### 2️⃣ Add the Prometheus Helm Repository
+```bash
+helm repo add prometheus https://prometheus-community.github.io/helm-charts
+```
+
+---
+
+### Update Helm Repositories
+```
+helm repo update
+```
+
+---
+
+### Install Prometheus Stack
+This installs Prometheus, Grafana, and Alertmanager.
+```
+helm install prometheus prometheus-community/kube-prometheus-stack --namespace monitoring --create-namespace
+```
+
+---
+
+### Verify Prometheus Pods and Services
+```
+kubectl get pods -n monitoring
+kubectl get svc -n monitoring
+```
+
+---
+
+### Access Prometheus via Port Forwarding
+```
+kubectl port-forward svc/prometheus-kube-prometheus-prometheus 9090:9090 -n monitoring
+```
+
+---
+
+### Open Prometheus Dashboard
+Click Web Preview in Google Cloud Shell
+Change the port to 9090
+Click Preview in Browser
